@@ -1,0 +1,123 @@
+openapi: 3.0.0
+info:
+  title: CleanNode API
+  version: 1.0.0
+paths:
+  /status:
+    get:
+      responses:
+        "200":
+          description: 200 response
+  /api/example:
+    get:
+      responses:
+        "200":
+          description: 200 response
+          content:
+            text/html; charset=utf-8:
+              schema:
+                type: string
+        "400":
+          description: 400 response
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/GetApiExample400ResponseBody"
+      parameters:
+        - schema:
+            type: string
+          in: query
+          name: name
+          required: false
+  /api/:
+    post:
+      responses:
+        "201":
+          description: 201 response
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/PostApi201ResponseBody"
+        "400":
+          description: 400 response
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/GetApiExample400ResponseBody"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostApiRequestBody"
+  /api/{shortURL}:
+    parameters:
+      - in: path
+        name: shortURL
+        required: true
+        schema:
+          type: string
+    get:
+      responses:
+        "404":
+          description: 404 response
+          content:
+            application/json; charset=utf-8:
+              schema:
+                $ref: "#/components/schemas/GetApiShorturl404ResponseBody"
+components:
+  schemas:
+    GetApiExample400ResponseBody:
+      type: object
+      properties:
+        error:
+          type: string
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+            required:
+              - field
+              - message
+      required:
+        - error
+        - details
+    PostApiRequestBody:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+        - url
+    PostApi201ResponseBody:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            shortUrl:
+              type: string
+            originalUrl:
+              type: string
+          required:
+            - shortUrl
+            - originalUrl
+      required:
+        - success
+        - data
+    GetApiShorturl404ResponseBody:
+      type: object
+      properties:
+        error:
+          type: string
+        details:
+          type: string
+      required:
+        - error
+        - details
